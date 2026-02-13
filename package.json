@@ -1,0 +1,21 @@
+{
+  "name": "vibe-trx-detector",
+  "version": "1.0.0",
+  "description": "MVP transaction risk detector for exploit pause decisions",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "refresh:intel": "node scripts/refresh-intel.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "ethers": "^6.16.0",
+    "express": "^5.2.1"
+  }
+}

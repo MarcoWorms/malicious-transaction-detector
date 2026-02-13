@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibe TRX Detector MVP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Vibe TRX Detector MVP</h1>
+        <p>
+          Score a transaction for hack-like behavior and decide whether to pause protected contracts.
+        </p>
+        <p id="intelSummary" class="hint">Loading threat intel summary...</p>
+      </header>
+
+      <section class="card">
+        <h2>1) Import Provided Links</h2>
+        <p class="hint">
+          Paste block explorer links or raw tx hashes. The app extracts hashes and analyzes them.
+        </p>
+        <textarea
+          id="linksInput"
+          placeholder="https://etherscan.io/tx/0x...\nhttps://basescan.org/tx/0x..."
+        ></textarea>
+        <div class="row">
+          <button id="importLinksBtn">Import Links</button>
+          <button id="analyzeImportedBtn" class="secondary">Analyze Imported</button>
+        </div>
+        <div id="importSummary" class="hint"></div>
+        <table id="importedTable" class="hidden">
+          <thead>
+            <tr>
+              <th>Chain</th>
+              <th>Tx Hash</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="importedTbody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>2) Manual Heuristics</h2>
+        <div class="grid">
+          <label>
+            Tx Hash
+            <input id="txHashInput" type="text" placeholder="0x..." />
+          </label>
+
+          <label>
+            Chain
+            <select id="chainInput">
+              <option value="ethereum">Ethereum</option>
+              <option value="bsc">BSC</option>
+              <option value="base">Base</option>
+              <option value="arbitrum">Arbitrum</option>
+              <option value="optimism">Optimism</option>
+              <option value="polygon">Polygon</option>
+              <option value="avalanche">Avalanche</option>
+              <option value="fantom">Fantom</option>
+              <option value="gnosis">Gnosis</option>
+              <option value="linea">Linea</option>
+            </select>
+          </label>
+
+          <label>
+            Funded From Tornado Cash?
+            <select id="tcInput">
+              <option value="">Unknown</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+
+          <label>
+            Uses Flashloan?
+            <select id="flashloanInput">
+              <option value="">Unknown</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+
+          <label>
+            Balance Before
+            <input id="balanceBeforeInput" type="number" step="any" placeholder="1000" />
+          </label>
+
+          <label>
+            Balance After
+            <input id="balanceAfterInput" type="number" step="any" placeholder="9000" />
+          </label>
+        </div>
+
+        <button id="analyzeBtn">Analyze Transaction</button>
+      </section>
+
+      <section class="card">
+        <h2>Result</h2>
+        <div id="resultBox" class="result empty">No analysis yet.</div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

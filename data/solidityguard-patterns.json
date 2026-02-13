@@ -1,0 +1,632 @@
+{
+  "generatedAt": "2026-02-13T19:56:12.107Z",
+  "source": "SolidityGuard",
+  "sourceUrl": "https://github.com/alt-research/SolidityGuard",
+  "total": 104,
+  "patterns": [
+    {
+      "id": "ETH-001",
+      "pattern": "Single-function Reentrancy",
+      "severity": "CRITICAL",
+      "detection": "External call before state update in same function"
+    },
+    {
+      "id": "ETH-002",
+      "pattern": "Cross-function Reentrancy",
+      "severity": "CRITICAL",
+      "detection": "Shared state modified after external call in different function"
+    },
+    {
+      "id": "ETH-003",
+      "pattern": "Cross-contract Reentrancy",
+      "severity": "HIGH",
+      "detection": "State dependency between contracts with external calls"
+    },
+    {
+      "id": "ETH-004",
+      "pattern": "Read-only Reentrancy",
+      "severity": "HIGH",
+      "detection": "View function called during state transition"
+    },
+    {
+      "id": "ETH-005",
+      "pattern": "Cross-chain Reentrancy",
+      "severity": "HIGH",
+      "detection": "Bridge callback exploiting pending state"
+    },
+    {
+      "id": "ETH-006",
+      "pattern": "Missing Access Control",
+      "severity": "CRITICAL",
+      "detection": "State-changing function without access modifier"
+    },
+    {
+      "id": "ETH-007",
+      "pattern": "tx.origin Authentication",
+      "severity": "CRITICAL",
+      "detection": "`tx.origin` used for authorization"
+    },
+    {
+      "id": "ETH-008",
+      "pattern": "Unprotected selfdestruct",
+      "severity": "CRITICAL",
+      "detection": "`selfdestruct` callable by non-owner"
+    },
+    {
+      "id": "ETH-009",
+      "pattern": "Default Function Visibility",
+      "severity": "HIGH",
+      "detection": "Missing visibility specifier"
+    },
+    {
+      "id": "ETH-010",
+      "pattern": "Uninitialized Proxy",
+      "severity": "CRITICAL",
+      "detection": "Public `initialize()` without `initializer` modifier"
+    },
+    {
+      "id": "ETH-011",
+      "pattern": "Missing Modifier on State Change",
+      "severity": "HIGH",
+      "detection": "Public function modifies state without auth"
+    },
+    {
+      "id": "ETH-012",
+      "pattern": "Centralization Risk",
+      "severity": "MEDIUM",
+      "detection": "Single admin key controls critical functions"
+    },
+    {
+      "id": "ETH-013",
+      "pattern": "Integer Overflow/Underflow",
+      "severity": "HIGH",
+      "detection": "Arithmetic in `unchecked` block or Solidity <0.8"
+    },
+    {
+      "id": "ETH-014",
+      "pattern": "Division Before Multiplication",
+      "severity": "MEDIUM",
+      "detection": "`a / b * c` pattern causing precision loss"
+    },
+    {
+      "id": "ETH-015",
+      "pattern": "Unchecked Math",
+      "severity": "HIGH",
+      "detection": "`unchecked` block with user-controlled values"
+    },
+    {
+      "id": "ETH-016",
+      "pattern": "Rounding Errors",
+      "severity": "MEDIUM",
+      "detection": "Division truncation in token/share calculations"
+    },
+    {
+      "id": "ETH-017",
+      "pattern": "Precision Loss",
+      "severity": "MEDIUM",
+      "detection": "Intermediate calculation loses significant digits"
+    },
+    {
+      "id": "ETH-018",
+      "pattern": "Unchecked Return Value",
+      "severity": "HIGH",
+      "detection": "`.call()` return value not checked"
+    },
+    {
+      "id": "ETH-019",
+      "pattern": "Delegatecall to Untrusted",
+      "severity": "CRITICAL",
+      "detection": "`delegatecall` with user-controlled address"
+    },
+    {
+      "id": "ETH-020",
+      "pattern": "Unsafe Low-level Call",
+      "severity": "HIGH",
+      "detection": "Direct `.call()` instead of interface call"
+    },
+    {
+      "id": "ETH-021",
+      "pattern": "DoS with Failed Call",
+      "severity": "HIGH",
+      "detection": "Loop with external call that can revert"
+    },
+    {
+      "id": "ETH-022",
+      "pattern": "ERC-20 Return Not Checked",
+      "severity": "HIGH",
+      "detection": "`transfer()`/`transferFrom()` without SafeERC20"
+    },
+    {
+      "id": "ETH-023",
+      "pattern": "Insufficient Gas Griefing",
+      "severity": "MEDIUM",
+      "detection": "Forwarding limited gas to external call"
+    },
+    {
+      "id": "ETH-024",
+      "pattern": "Oracle Manipulation",
+      "severity": "CRITICAL",
+      "detection": "Single price source, no TWAP"
+    },
+    {
+      "id": "ETH-025",
+      "pattern": "Flash Loan Attack",
+      "severity": "CRITICAL",
+      "detection": "Price/balance check exploitable in same block"
+    },
+    {
+      "id": "ETH-026",
+      "pattern": "Sandwich/MEV",
+      "severity": "HIGH",
+      "detection": "Swap without slippage + deadline"
+    },
+    {
+      "id": "ETH-027",
+      "pattern": "Missing Slippage Protection",
+      "severity": "HIGH",
+      "detection": "`amountOutMin = 0` or no minimum"
+    },
+    {
+      "id": "ETH-028",
+      "pattern": "Stale Oracle Data",
+      "severity": "HIGH",
+      "detection": "No freshness check on Chainlink data"
+    },
+    {
+      "id": "ETH-029",
+      "pattern": "Uninitialized Storage Pointer",
+      "severity": "HIGH",
+      "detection": "Local storage variable without assignment"
+    },
+    {
+      "id": "ETH-030",
+      "pattern": "Storage Collision",
+      "severity": "CRITICAL",
+      "detection": "Proxy and implementation storage layout mismatch"
+    },
+    {
+      "id": "ETH-031",
+      "pattern": "Shadowing State Variables",
+      "severity": "MEDIUM",
+      "detection": "Child contract shadows parent state variable"
+    },
+    {
+      "id": "ETH-032",
+      "pattern": "Unexpected Ether Balance",
+      "severity": "MEDIUM",
+      "detection": "`address(this).balance` in strict equality/logic"
+    },
+    {
+      "id": "ETH-033",
+      "pattern": "Arbitrary Storage Write",
+      "severity": "CRITICAL",
+      "detection": "Computed `sstore` slot from user input"
+    },
+    {
+      "id": "ETH-034",
+      "pattern": "Strict Equality on Balance",
+      "severity": "HIGH",
+      "detection": "`require(balance == x)` pattern"
+    },
+    {
+      "id": "ETH-035",
+      "pattern": "Transaction Order Dependence",
+      "severity": "HIGH",
+      "detection": "State depends on transaction ordering"
+    },
+    {
+      "id": "ETH-036",
+      "pattern": "Timestamp Dependence",
+      "severity": "MEDIUM",
+      "detection": "`block.timestamp` in critical logic"
+    },
+    {
+      "id": "ETH-037",
+      "pattern": "Weak Randomness",
+      "severity": "HIGH",
+      "detection": "`block.timestamp`/`blockhash` as entropy"
+    },
+    {
+      "id": "ETH-038",
+      "pattern": "Signature Malleability",
+      "severity": "HIGH",
+      "detection": "ECDSA without `s` value check"
+    },
+    {
+      "id": "ETH-039",
+      "pattern": "Signature Replay",
+      "severity": "CRITICAL",
+      "detection": "Missing nonce or chain ID in signed data"
+    },
+    {
+      "id": "ETH-040",
+      "pattern": "Front-running",
+      "severity": "HIGH",
+      "detection": "Sensitive operation without commit-reveal"
+    },
+    {
+      "id": "ETH-041",
+      "pattern": "ERC-20 Non-standard Return",
+      "severity": "HIGH",
+      "detection": "Direct `transfer()` without SafeERC20"
+    },
+    {
+      "id": "ETH-042",
+      "pattern": "Fee-on-Transfer Incompatibility",
+      "severity": "HIGH",
+      "detection": "Balance check before/after transfer mismatch"
+    },
+    {
+      "id": "ETH-043",
+      "pattern": "Rebasing Token Incompatibility",
+      "severity": "HIGH",
+      "detection": "Cached balance for rebasing tokens"
+    },
+    {
+      "id": "ETH-044",
+      "pattern": "ERC-777 Reentrancy Hook",
+      "severity": "CRITICAL",
+      "detection": "Token callback without reentrancy guard"
+    },
+    {
+      "id": "ETH-045",
+      "pattern": "Missing Zero Address Check",
+      "severity": "MEDIUM",
+      "detection": "Constructor/setter without `!= address(0)`"
+    },
+    {
+      "id": "ETH-046",
+      "pattern": "Approval Race Condition",
+      "severity": "MEDIUM",
+      "detection": "`approve()` without prior zero-set"
+    },
+    {
+      "id": "ETH-047",
+      "pattern": "Infinite Approval",
+      "severity": "LOW",
+      "detection": "`approve(spender, type(uint256).max)`"
+    },
+    {
+      "id": "ETH-048",
+      "pattern": "Token Supply Manipulation",
+      "severity": "HIGH",
+      "detection": "Unrestricted mint/burn functions"
+    },
+    {
+      "id": "ETH-049",
+      "pattern": "Uninitialized Implementation",
+      "severity": "CRITICAL",
+      "detection": "`Initializable` without `_disableInitializers()`"
+    },
+    {
+      "id": "ETH-050",
+      "pattern": "Storage Layout Mismatch",
+      "severity": "CRITICAL",
+      "detection": "New variables inserted before existing ones"
+    },
+    {
+      "id": "ETH-051",
+      "pattern": "Function Selector Clash",
+      "severity": "HIGH",
+      "detection": "4-byte selector collision between functions"
+    },
+    {
+      "id": "ETH-052",
+      "pattern": "Missing Upgrade Authorization",
+      "severity": "CRITICAL",
+      "detection": "`upgradeTo` without access control"
+    },
+    {
+      "id": "ETH-053",
+      "pattern": "selfdestruct in Implementation",
+      "severity": "HIGH",
+      "detection": "Implementation can be destroyed"
+    },
+    {
+      "id": "ETH-054",
+      "pattern": "Transparent Proxy Collision",
+      "severity": "HIGH",
+      "detection": "Admin function selector matches implementation"
+    },
+    {
+      "id": "ETH-055",
+      "pattern": "Governance Manipulation",
+      "severity": "HIGH",
+      "detection": "Low quorum or flash-loan-votable tokens"
+    },
+    {
+      "id": "ETH-056",
+      "pattern": "Liquidation Manipulation",
+      "severity": "HIGH",
+      "detection": "Liquidation parameters exploitable"
+    },
+    {
+      "id": "ETH-057",
+      "pattern": "Vault Share Inflation",
+      "severity": "CRITICAL",
+      "detection": "First depositor can inflate share price"
+    },
+    {
+      "id": "ETH-058",
+      "pattern": "Donation Attack",
+      "severity": "HIGH",
+      "detection": "Direct token transfer manipulates accounting"
+    },
+    {
+      "id": "ETH-059",
+      "pattern": "AMM Constant Product Error",
+      "severity": "CRITICAL",
+      "detection": "Incorrect k calculation in swap"
+    },
+    {
+      "id": "ETH-060",
+      "pattern": "Missing Transaction Deadline",
+      "severity": "MEDIUM",
+      "detection": "Swap without deadline parameter"
+    },
+    {
+      "id": "ETH-061",
+      "pattern": "Unrestricted Flash Mint",
+      "severity": "HIGH",
+      "detection": "Flash loan without fee or limit"
+    },
+    {
+      "id": "ETH-062",
+      "pattern": "Pool Imbalance Attack",
+      "severity": "HIGH",
+      "detection": "Single-sided liquidity manipulation"
+    },
+    {
+      "id": "ETH-063",
+      "pattern": "Reward Distribution Error",
+      "severity": "HIGH",
+      "detection": "Incorrect reward calculation per share"
+    },
+    {
+      "id": "ETH-064",
+      "pattern": "Insecure Callback Handler",
+      "severity": "HIGH",
+      "detection": "Hook/callback without validation"
+    },
+    {
+      "id": "ETH-065",
+      "pattern": "Cross-protocol Integration Risk",
+      "severity": "MEDIUM",
+      "detection": "External protocol call without validation"
+    },
+    {
+      "id": "ETH-066",
+      "pattern": "Unbounded Loop",
+      "severity": "HIGH",
+      "detection": "Loop over dynamic array without gas bound"
+    },
+    {
+      "id": "ETH-067",
+      "pattern": "Block Gas Limit DoS",
+      "severity": "HIGH",
+      "detection": "Transaction exceeds block gas limit"
+    },
+    {
+      "id": "ETH-068",
+      "pattern": "Unexpected Revert in Loop",
+      "severity": "MEDIUM",
+      "detection": "Single revert blocks entire batch"
+    },
+    {
+      "id": "ETH-069",
+      "pattern": "Griefing Attack",
+      "severity": "MEDIUM",
+      "detection": "Attacker can waste victim's gas"
+    },
+    {
+      "id": "ETH-070",
+      "pattern": "Storage Slot Exhaustion",
+      "severity": "LOW",
+      "detection": "Unbounded mapping/array growth"
+    },
+    {
+      "id": "ETH-071",
+      "pattern": "Floating Pragma",
+      "severity": "LOW",
+      "detection": "`pragma solidity ^X.Y.Z`"
+    },
+    {
+      "id": "ETH-072",
+      "pattern": "Outdated Compiler",
+      "severity": "LOW",
+      "detection": "Solidity version < 0.8.20"
+    },
+    {
+      "id": "ETH-073",
+      "pattern": "Hash Collision (encodePacked)",
+      "severity": "MEDIUM",
+      "detection": "`abi.encodePacked` with dynamic types"
+    },
+    {
+      "id": "ETH-074",
+      "pattern": "Right-to-Left Override",
+      "severity": "HIGH",
+      "detection": "Unicode override character in source"
+    },
+    {
+      "id": "ETH-075",
+      "pattern": "Code With No Effects",
+      "severity": "LOW",
+      "detection": "Statement without side effects"
+    },
+    {
+      "id": "ETH-076",
+      "pattern": "Missing Event Emission",
+      "severity": "LOW",
+      "detection": "State change without event"
+    },
+    {
+      "id": "ETH-077",
+      "pattern": "Incorrect Inheritance Order",
+      "severity": "MEDIUM",
+      "detection": "C3 linearization issue"
+    },
+    {
+      "id": "ETH-078",
+      "pattern": "Private Data On-Chain",
+      "severity": "LOW",
+      "detection": "Sensitive data in storage"
+    },
+    {
+      "id": "ETH-079",
+      "pattern": "Hardcoded Gas Amount",
+      "severity": "LOW",
+      "detection": "Fixed gas in `.call{gas: X}()`"
+    },
+    {
+      "id": "ETH-080",
+      "pattern": "Incorrect Constructor (legacy)",
+      "severity": "HIGH",
+      "detection": "Misspelled constructor name (pre-0.4.22)"
+    },
+    {
+      "id": "ETH-081",
+      "pattern": "Transient Storage Slot Collision",
+      "severity": "CRITICAL",
+      "detection": "Same TSTORE slot via delegatecall"
+    },
+    {
+      "id": "ETH-082",
+      "pattern": "Transient Storage Not Cleared",
+      "severity": "HIGH",
+      "detection": "TSTORE value persists across calls"
+    },
+    {
+      "id": "ETH-083",
+      "pattern": "TSTORE Reentrancy Bypass",
+      "severity": "CRITICAL",
+      "detection": "Transient lock bypassed cross-contract"
+    },
+    {
+      "id": "ETH-084",
+      "pattern": "Transient Storage Delegatecall",
+      "severity": "HIGH",
+      "detection": "TSTORE exposed via delegatecall context"
+    },
+    {
+      "id": "ETH-085",
+      "pattern": "Transient Storage Type-Safety",
+      "severity": "MEDIUM",
+      "detection": "Type confusion in transient slots"
+    },
+    {
+      "id": "ETH-086",
+      "pattern": "Broken tx.origin == msg.sender",
+      "severity": "CRITICAL",
+      "detection": "EOA assumption broken by EIP-7702"
+    },
+    {
+      "id": "ETH-087",
+      "pattern": "Malicious EIP-7702 Delegation",
+      "severity": "HIGH",
+      "detection": "Delegated code execution"
+    },
+    {
+      "id": "ETH-088",
+      "pattern": "Cross-Chain Auth Replay",
+      "severity": "CRITICAL",
+      "detection": "Authorization without chain ID binding"
+    },
+    {
+      "id": "ETH-089",
+      "pattern": "EOA Code Assumption",
+      "severity": "HIGH",
+      "detection": "`extcodesize == 0` check unreliable"
+    },
+    {
+      "id": "ETH-090",
+      "pattern": "UserOp Hash Collision",
+      "severity": "HIGH",
+      "detection": "Weak UserOperation hashing"
+    },
+    {
+      "id": "ETH-091",
+      "pattern": "Paymaster Exploitation",
+      "severity": "CRITICAL",
+      "detection": "Paymaster without spend limits"
+    },
+    {
+      "id": "ETH-092",
+      "pattern": "Bundler Manipulation",
+      "severity": "HIGH",
+      "detection": "Bundler can reorder/censor operations"
+    },
+    {
+      "id": "ETH-093",
+      "pattern": "Validation-Execution Confusion",
+      "severity": "CRITICAL",
+      "detection": "Side effects in validation phase"
+    },
+    {
+      "id": "ETH-094",
+      "pattern": "Uniswap V4 Hook Auth Bypass",
+      "severity": "CRITICAL",
+      "detection": "Hook callback without PoolManager check"
+    },
+    {
+      "id": "ETH-095",
+      "pattern": "Hook Data Manipulation",
+      "severity": "HIGH",
+      "detection": "Unvalidated hookData parameter"
+    },
+    {
+      "id": "ETH-096",
+      "pattern": "Cached State Desynchronization",
+      "severity": "HIGH",
+      "detection": "Stale cached values after external interaction"
+    },
+    {
+      "id": "ETH-097",
+      "pattern": "Known Compiler Bug",
+      "severity": "HIGH",
+      "detection": "Solidity version with known bugs"
+    },
+    {
+      "id": "ETH-098",
+      "pattern": "Missing Boundary Check",
+      "severity": "HIGH",
+      "detection": "No validation on numeric parameters"
+    },
+    {
+      "id": "ETH-099",
+      "pattern": "Unsafe ABI Decoding",
+      "severity": "HIGH",
+      "detection": "`abi.decode` without length check"
+    },
+    {
+      "id": "ETH-100",
+      "pattern": "EIP-7702 Delegation Phishing",
+      "severity": "CRITICAL",
+      "detection": "Social engineering delegation approval"
+    },
+    {
+      "id": "ETH-101",
+      "pattern": "Off-Chain Infrastructure Compromise",
+      "severity": "CRITICAL",
+      "detection": "Frontend/signer/multisig compromise"
+    },
+    {
+      "id": "ETH-102",
+      "pattern": "Cascading Slashing Risk",
+      "severity": "HIGH",
+      "detection": "Restaking without slashing isolation"
+    },
+    {
+      "id": "ETH-103",
+      "pattern": "L2 Sequencer Dependency",
+      "severity": "HIGH",
+      "detection": "No sequencer uptime check"
+    },
+    {
+      "id": "ETH-104",
+      "pattern": "L2 Message Replay",
+      "severity": "CRITICAL",
+      "detection": "Cross-domain message without replay protection"
+    }
+  ]
+}
